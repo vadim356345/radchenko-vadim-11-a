@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Готель - Розкішний відпочинок</title>
+    <style>
+        /* =========================================
+           1. БАЗОВІ НАЛАШТУВАННЯ ТА МАГІЯ ПРОКРУТКИ
+           ========================================= */
+        html {
+            scroll-behavior: smooth; /* Плавний переїзд до розділів */
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 20px;
+        }
+
+        /* =========================================
+           2. ВАШ CSS ДЛЯ МЕНЮ (З покращеннями)
+           ========================================= */
+        .menu {
+            margin: 20px auto;
+            text-align: center;
+            position: sticky; /* Меню завжди залишається зверху при прокрутці */
+            top: 10px;
+            z-index: 1000;
+        }
+
+        /* Стилі для головних кнопок */
+        .menu > a, .dropdown > a {
+            text-decoration: none;
+            background-color: #2196F3;
+            color: white;
+            padding: 12px 18px;
+            margin: 5px;
+            border-radius: 18px;
+            display: inline-block;
+            transition: background-color 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .menu > a:hover, .dropdown > a:hover {
+            background-color: #0b7dda;
+        }
+
+        /* Контейнер випадаючого списку */
+        .dropdown {
+            display: inline-block;
+            position: relative;
+        }
+
+        /* Білий випадаючий список */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%; /* Змінено з 45px на 100%, щоб ідеально прилягати знизу */
+            left: 0;
+            background-color: white;
+            min-width: 200px;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            padding: 5px;
+            margin-top: 5px;
+        }
+
+        /* Пункти у випадаючому списку */
+        .dropdown-content a {
+            display: block;
+            background-color: #f1f1f1;
+            color: black;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ddd;
+        }
+
+        /* Показ нижнього меню при наведенні */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* =========================================
+           3. СТИЛІ ДЛЯ КОНТЕНТУ ТА ФОТОКАРТОК
+           ========================================= */
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: #fff;
+            padding: 40px;
+            margin-bottom: 60px; /* Більший відступ між розділами */
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            scroll-margin-top: 80px; /* Щоб меню не перекривало заголовок при кліку */
+        }
+
+        section h2 {
+            border-bottom: 2px solid #2196F3;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            color: #2196F3;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(33, 150, 243, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #333;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Мій сайт</h1>
+
+<nav class="menu">
+    <a href="#main-page">Головна сторінка</a>
+    <a href="#main-page">Автографи гостей</a>
+
+    <div class="dropdown">
+        <a href="#home-section">Дім ▼</a>
+        <div class="dropdown-content">
+            <a href="#home-section">Вітаємо</a>
+            <a href="#home-section">Спеціальні пропозиції</a>
+            <a href="#home-section">Відгуки</a>
+            <a href="#home-section">Контакти</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a href="#about">Про нас ▼</a>
+        <div class="dropdown-content">
+            <a href="#about">Історія</a>
+            <a href="#about">Команда</a>
+            <a href="#about">Місія</a>
+            <a href="#about">Локація</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a href="#rooms">Кімнати ▼</a>
+        <div class="dropdown-content">
+            <a href="#rooms">Одна кімната</a>
+            <a href="#rooms">Кімната для сім'ї</a>
+            <a href="#rooms">Люкс</a>
+            <a href="#rooms">Бронювання</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a href="#amenities">Зручності ▼</a>
+        <div class="dropdown-content">
+            <a href="#amenities">SPA</a>
+            <a href="#amenities">Фітнес</a>
+            <a href="#amenities">Басейн</a>
+            <a href="#amenities">Сервіси</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a href="#restaurant">Ресторан ▼</a>
+        <div class="dropdown-content">
+            <a href="#restaurant">Бар</a>
+            <a href="#restaurant">Меню</a>
+            <a href="#restaurant">Весілля</a>
+            <a href="#restaurant">Бронювання</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a href="#conference">Зал конференцій ▼</a>
+        <div class="dropdown-content">
+            <a href="#conference">Новини</a>
+            <a href="#conference">Бізнес-заходи</a>
+            <a href="#conference">Курси</a>
+            <a href="#conference">Бронювання</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a href="#gallery-blog">Галерея та Блог ▼</a>
+        <div class="dropdown-content">
+            <a href="#gallery-blog">Фото готелю</a>
+            <a href="#gallery-blog">Статті</a>
+            <a href="#gallery-blog">FAQ</a>
+        </div>
+    </div>
+</nav>
+
+<main class="content-wrapper">
+
+    <section id="main-page">
+        <h2>Головна сторінка та Стіна автографів</h2>
+        <img src="https://images.unsplash.com/photo-1542314831-c6a4d14d8373?auto=format&fit=crop&w=1200&q=80" alt="Готель ззовні" class="hero-img">
+        <p>Ласкаво просимо до нашого преміального готельного комплексу. Ми поєднуємо традиції гостинності з сучасними стандартами комфорту.</p>
+        
+        <div class="grid-container" style="margin-top: 20px;">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=600&q=80" alt="Гостьова книга">
+                <div class="card-content">
+                    <h3>Стіна автографів гостей</h3>
+                    <p>Погляньте на відгуки та підписи наших видатних гостей, які залишили свій слід в історії готелю.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="home-section">
+        <h2>Дім (Головне про нас)</h2>
+        <div class="grid-container">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1562778612-e1e0cda9915c?auto=format&fit=crop&w=600&q=80" alt="Вітаємо">
+                <div class="card-content">
+                    <h3>Вітаємо</h3>
+                    <p>Наш персонал завжди радий зустріти вас з посмішкою та зробити ваш відпочинок незабутнім.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1606046604972-77cc76aee944?auto=format&fit=crop&w=600&q=80" alt="Спеціальні пропозиції">
+                <div class="card-content">
+                    <h3>Спеціальні пропозиції</h3>
+                    <p>Дізнайтеся про сезонні знижки, романтичні пакети та акції вихідного дня.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1516738901171-8eb4fc13bd20?auto=format&fit=crop&w=600&q=80" alt="Відгуки">
+                <div class="card-content">
+                    <h3>Відгуки</h3>
+                    <p>Щирі враження наших відвідувачів, які допоможуть вам зробити правильний вибір.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>Про нас</h2>
+        <div class="grid-container">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1455587734955-081b22074882?auto=format&fit=crop&w=600&q=80" alt="Історія">
+                <div class="card-content">
+                    <h3>Історія</h3>
+                    <p>Шлях нашого готелю від маленької родинної садиби до розкішного курорту.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Команда">
+                <div class="card-content">
+                    <h3>Команда</h3>
+                    <p>Познайомтесь з професіоналами, які щодня створюють для вас комфорт.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rooms">
+        <h2>Кімнати</h2>
+        <div class="grid-container">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80" alt="Одна кімната">
+                <div class="card-content">
+                    <h3>Одна кімната</h3>
+                    <p>Затишний стандартний номер для тих, хто подорожує один або у справах.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=600&q=80" alt="Люкс">
+                <div class="card-content">
+                    <h3>Люкс</h3>
+                    <p>Апартаменти преміум-класу з панорамними вікнами та власною терасою.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="amenities">
+        <h2>Зручності та SPA</h2>
+        <div class="grid-container">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" alt="SPA">
+                <div class="card-content">
+                    <h3>SPA та Басейн</h3>
+                    <p>Масажі, сауни та процедури для повного відновлення душі й тіла.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=80" alt="Фітнес">
+                <div class="card-content">
+                    <h3>Фітнес</h3>
+                    <p>Сучасний тренажерний зал, відкритий для гостей 24/7.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="restaurant">
+        <h2>Ресторан</h2>
+        <div class="grid-container">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80" alt="Меню">
+                <div class="card-content">
+                    <h3>Вишукана кухня</h3>
+                    <p>Страви європейської та місцевої кухні від нашого шеф-кухаря.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Весілля">
+                <div class="card-content">
+                    <h3>Бенкети та Весілля</h3>
+                    <p>Організація ідеальних бенкетів "під ключ" у затишній атмосфері.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="conference">
+        <h2>Зал конференцій</h2>
+        <div class="grid-container">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=600&q=80" alt="Бізнес-заходи">
+                <div class="card-content">
+                    <h3>Бізнес-заходи</h3>
+                    <p>Проведення семінарів, презентацій та корпоративів на вищому рівні.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery-blog">
+        <h2>Галерея та Блог</h2>
+        <div class="grid-container">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=600&q=80" alt="Фото та Відео">
+                <div class="card-content">
+                    <h3>Галерея</h3>
+                    <p>Перегляньте детальні фотографії нашого готелю та номерів.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>

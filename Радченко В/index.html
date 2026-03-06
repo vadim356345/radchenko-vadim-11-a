@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Resort | Елітний Відпочинок</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. БАЗОВІ НАЛАШТУВАННЯ
+           ========================================= */
+        :root {
+            --primary-color: #0f172a; 
+            --accent-color: #c5a059; 
+            --bg-color: #f8f9fa;
+            --text-color: #334155;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+        }
+
+        /* =========================================
+           2. ГОЛОВНИЙ ЕКРАН (HERO)
+           ========================================= */
+        .hero-section {
+            height: 100vh;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1542314831-c6a4d14d8373?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-section h1 {
+            color: white;
+            font-size: 5rem;
+            margin: 0;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            animation: fadeInUp 1.5s ease 0.5s both;
+        }
+
+        /* =========================================
+           3. ЕЛІТНЕ МЕНЮ (GLASSMORPHISM)
+           ========================================= */
+        .menu {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            padding: 15px 0;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .menu > a, .dropdown > a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .menu > a::after, .dropdown > a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 5px;
+            left: 50%;
+            background-color: var(--accent-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .menu > a:hover::after, .dropdown:hover > a::after { width: 60%; }
+        .menu > a:hover, .dropdown:hover > a { color: var(--accent-color); }
+
+        .dropdown { display: inline-block; position: relative; }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            padding: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-content a {
+            display: block;
+            color: var(--text-color);
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .dropdown-content a:hover {
+            background-color: rgba(197, 160, 89, 0.1);
+            color: var(--accent-color);
+            padding-left: 25px; 
+        }
+
+        /* =========================================
+           4. КОНТЕНТ ТА КАРТКИ
+           ========================================= */
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin-bottom: 100px;
+            scroll-margin-top: 100px;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '✦';
+            display: block;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-top: 10px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            scroll-margin-top: 120px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover img { transform: scale(1.1); }
+
+        .card-content { padding: 30px; }
+        .card h3 { margin-top: 0; font-size: 1.5rem; margin-bottom: 15px; }
+        .card p { color: #64748b; line-height: 1.7; margin: 0; font-size: 0.95rem; }
+
+        /* =========================================
+           5. АНІМАЦІЇ
+           ========================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero-section" id="main">
+    <h1>Grand Resort</h1>
+    <p>Мистецтво гостинності у кожній деталі</p>
+</header>
+
+<nav class="menu">
+    <a href="#main">Головна</a>
+    <a href="#autographs-section">Автографи</a>
+
+    <div class="dropdown">
+        <a href="#home">Дім ▼</a>
+        <div class="dropdown-content">
+            <a href="#welcome">Вітаємо</a>
+            <a href="#offers">Спеціальні пропозиції</a>
+            <a href="#reviews">Відгуки</a>
+            <a href="#contacts">Контакти</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a href="#about">Про нас ▼</a>
+        <div class="dropdown-content">
+            <a href="#history">Історія</a>
+            <a href="#team">Команда</a>
+            <a href="#mission">Місія</a>
+            <a href="#location">Локація</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a href="#rooms-section">Кімнати ▼</a>
+        <div class="dropdown-content">
+            <a href="#single">Одна кімната</a>
+            <a href="#family">Кімната для сім'ї</a>
+            <a href="#lux">Люкс</a>
+            <a href="#booking-rooms">Бронювання</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a href="#amenities">Зручності ▼</a>
+        <div class="dropdown-content">
+            <a href="#spa">SPA</a>
+            <a href="#fitness">Фітнес</a>
+            <a href="#pool">Басейн</a>
+            <a href="#services">Сервіси</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a href="#restaurant">Ресторан ▼</a>
+        <div class="dropdown-content">
+            <a href="#bar">Бар</a>
+            <a href="#menu-rest">Меню</a>
+            <a href="#wedding">Весілля</a>
+            <a href="#booking-rest">Бронювання</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a href="#conference">Зал конференцій ▼</a>
+        <div class="dropdown-content">
+            <a href="#events">Бізнес-заходи</a>
+            <a href="#courses">Курси</a>
+            <a href="#booking-conf">Бронювання</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a href="#gallery">Галерея ▼</a>
+        <div class="dropdown-content">
+            <a href="#photo-hotel">Фото готелю</a>
+            <a href="#video">Відео</a>
+        </div>
+    </div>
+</nav>
+
+<main class="content-wrapper">
+
+    <section id="autographs-section">
+        <h2 class="reveal">Стіна гордості</h2>
+        <div class="grid-container">
+            <div class="card reveal" id="autographs">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=800&q=80" alt="Автографи"></div>
+                <div class="card-content">
+                    <h3>Автографи гостей</h3>
+                    <p>Погляньте на підписи світових зірок, президентів та видатних митців.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="home">
+        <h2 class="reveal">Дім</h2>
+        <div class="grid-container">
+            <div class="card reveal" id="welcome">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" alt="Вітаємо"></div>
+                <div class="card-content"><h3>Вітаємо</h3><p>Шампанське у лобі та персональний прийом.</p></div>
+            </div>
+            <div class="card reveal" id="offers">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80" alt="Пропозиції"></div>
+                <div class="card-content"><h3>Спеціальні пропозиції</h3><p>Найкращі ціни на раннє бронювання.</p></div>
+            </div>
+            <div class="card reveal" id="reviews">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80" alt="Відгуки"></div>
+                <div class="card-content"><h3>Відгуки</h3><p>Читайте враження наших відвідувачів.</p></div>
+            </div>
+            <div class="card reveal" id="contacts">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=800&q=80" alt="Контакти"></div>
+                <div class="card-content"><h3>Контакти</h3><p>Ми доступні 24/7 для вашого комфорту.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="reveal">Про нас</h2>
+        <div class="grid-container">
+            <div class="card reveal" id="history">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1517840901100-8179e982acb7?auto=format&fit=crop&w=800&q=80" alt="Історія"></div>
+                <div class="card-content"><h3>Історія</h3><p>Спадщина розкоші з 19-го століття.</p></div>
+            </div>
+            <div class="card reveal" id="team">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1556745753-b2904692b3cd?auto=format&fit=crop&w=800&q=80" alt="Команда"></div>
+                <div class="card-content"><h3>Команда</h3><p>Найкращі спеціалісти готельної сфери.</p></div>
+            </div>
+            <div class="card reveal" id="mission">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Місія"></div>
+                <div class="card-content"><h3>Місія</h3><p>Мистецтво робити ваш відпочинок ідеальним.</p></div>
+            </div>
+            <div class="card reveal" id="location">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1506059612708-99d6c258160e?auto=format&fit=crop&w=800&q=80" alt="Локація"></div>
+                <div class="card-content"><h3>Локація</h3><p>Серце природи поруч із містом.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rooms-section">
+        <h2 class="reveal">Кімнати</h2>
+        <div class="grid-container">
+            <div class="card reveal" id="single">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Одна кімната"></div>
+                <div class="card-content"><h3>Classic Room</h3><p>Стиль та комфорт для бізнес-поїздок.</p></div>
+            </div>
+            <div class="card reveal" id="family">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80" alt="Сімейна"></div>
+                <div class="card-content"><h3>Family Suite</h3><p>Простір для всієї родини.</p></div>
+            </div>
+            <div class="card reveal" id="lux">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80" alt="Люкс"></div>
+                <div class="card-content"><h3>Royal Lux</h3><p>Найвищий рівень розкоші.</p></div>
+            </div>
+            <div class="card reveal" id="booking-rooms">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1621293954908-907159247fc8?auto=format&fit=crop&w=800&q=80" alt="Бронювання"></div>
+                <div class="card-content"><h3>Бронювання</h3><p>Замовте свій номер онлайн.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="amenities">
+        <h2 class="reveal">Зручності</h2>
+        <div class="grid-container">
+            <div class="card reveal" id="spa">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="SPA"></div>
+                <div class="card-content"><h3>SPA</h3><p>Релаксація та повне відновлення.</p></div>
+            </div>
+            <div class="card reveal" id="fitness">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80" alt="Фітнес"></div>
+                <div class="card-content"><h3>Fitness</h3><p>Сучасне обладнання 24/7.</p></div>
+            </div>
+            <div class="card reveal" id="pool">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=800&q=80" alt="Басейн"></div>
+                <div class="card-content"><h3>Pool</h3><p>Критий басейн з підігрівом.</p></div>
+            </div>
+            <div class="card reveal" id="services">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Сервіси"></div>
+                <div class="card-content"><h3>Services</h3><p>VIP-обслуговування на вищому рівні.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="restaurant">
+        <h2 class="reveal">Ресторан</h2>
+        <div class="grid-container">
+            <div class="card reveal" id="bar">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" alt="Бар"></div>
+                <div class="card-content"><h3>Lounge Bar</h3><p>Ексклюзивні коктейлі та джаз.</p></div>
+            </div>
+            <div class="card reveal" id="menu-rest">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Меню"></div>
+                <div class="card-content"><h3>Fine Dining</h3><p>Гастрономічні шедеври від шефа.</p></div>
+            </div>
+            <div class="card reveal" id="wedding">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" alt="Весілля"></div>
+                <div class="card-content"><h3>Weddings</h3><p>Ваше ідеальне свято під ключ.</p></div>
+            </div>
+            <div class="card reveal" id="booking-rest">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80" alt="Бронювання столика"></div>
+                <div class="card-content"><h3>Reservations</h3><p>Забронюйте стіл заздалегідь.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="conference">
+        <h2 class="reveal">Зал конференцій</h2>
+        <div class="grid-container">
+            <div class="card reveal" id="events">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80" alt="Бізнес-заходи"></div>
+                <div class="card-content"><h3>Business</h3><p>Конференції та форуми світового рівня.</p></div>
+            </div>
+            <div class="card reveal" id="courses">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Курси"></div>
+                <div class="card-content"><h3>Courses</h3><p>Ідеальне місце для навчання.</p></div>
+            </div>
+            <div class="card reveal" id="booking-conf">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=800&q=80" alt="Бронювання залу"></div>
+                <div class="card-content"><h3>Rent</h3><p>Оренда залів для будь-яких подій.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="reveal">Галерея</h2>
+        <div class="grid-container">
+            <div class="card reveal" id="photo-hotel">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=800&q=80" alt="Фото готелю"></div>
+                <div class="card-content"><h3>Gallery</h3><p>Фотографії інтер'єрів та території.</p></div>
+            </div>
+            <div class="card reveal" id="video">
+                <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80" alt="Відео"></div>
+                <div class="card-content"><h3>Video</h3><p>Відеоогляд нашого комплексу.</p></div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <h2>Grand Resort</h2>
+    <p>Створено для тих, хто цінує досконалість.</p>
+</footer>
+
+<script>
+    function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            var elementVisible = 80; 
+            if (elementTop < windowHeight - elementVisible) {
+                reveals[i].classList.add("active");
+            }
+        }
+    }
+    window.addEventListener("scroll", reveal);
+    reveal(); 
+</script>
+
+</body>
+</html>
